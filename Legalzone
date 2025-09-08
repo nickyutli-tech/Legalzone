@@ -1,0 +1,218 @@
+index.html
+
+
+<!DOCTYPE html>  
+<html lang="es">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>Legal Zone - Equipo Legal Profesional</title>  
+    <script src="https://cdn.tailwindcss.com"></script>  
+    <style>  
+        body {  
+            font-family: 'Arial', sans-serif;  
+        }  
+        .hero-bg {  
+            background: linear-gradient(rgba(0, 0, 255, 0.3), rgba(0, 0, 255, 0.3)), url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/994f7d3a-cf6e-4444-8cfe-5df3ee5b3de2.png');  
+            background-size: cover;  
+            background-position: center;  
+        }  
+        .nav-menu {  
+            transition: all 0.3s ease;  
+        }  
+        .nav-menu.open {  
+            max-height: 500px;  
+        }  
+        .modal {  
+            display: none;  
+            position: fixed;  
+            top: 0;  
+            left: 0;  
+            width: 100%;  
+            height: 100%;  
+            background: rgba(0,0,0,0.5);  
+            justify-content: center;  
+            align-items: center;  
+        }  
+        .modal-content {  
+            background: white;  
+            padding: 20px;  
+            border-radius: 8px;  
+            max-width: 500px;  
+            width: 90%;  
+        }  
+        .blog-card:hover {  
+            transform: translateY(-5px);  
+            transition: transform 0.3s ease;  
+        }  
+    </style>  
+</head>  
+<body class="bg-gray-50">  
+    <header class="bg-blue-900 text-white p-4">  
+        <div class="container mx-auto flex justify-between items-center">  
+            <h1 class="text-2xl font-bold">Legal Zone</h1>  
+            <nav class="hidden md:flex space-x-6">  
+                <a href="#home" class="hover:text-yellow-300">Inicio</a>  
+                <a href="#services" class="hover:text-yellow-300">Servicios</a>  
+                <a href="#team" class="hover:text-yellow-300">Equipo</a>  
+                <a href="#blogs" class="hover:text-yellow-300">Blogs</a>  
+                <a href="#contact" class="hover:text-yellow-300">Contacto</a>  
+            </nav>  
+            <button class="md:hidden" onclick="toggleMenu()">☰</button>  
+        </div>  
+        <div id="mobile-menu" class="md:hidden max-h-0 overflow-hidden nav-menu">  
+            <nav class="flex flex-col space-y-2 mt-4">  
+                <a href="#home" class="hover:text-yellow-300">Inicio</a>  
+                <a href="#services" class="hover:text-yellow-300">Servicios</a>  
+                <a href="#team" class="hover:text-yellow-300">Equipo</a>  
+                <a href="#blogs" class="hover:text-yellow-300">Blogs</a>  
+                <a href="#contact" class="hover:text-yellow-300">Contacto</a>  
+            </nav>  
+        </div>  
+    </header>  
+  
+    <section id="home" class="hero-bg text-white py-20 px-4">  
+        <div class="container mx-auto text-center">  
+            <h2 class="text-4xl md:text-6xl font-bold mb-4">Bienvenido a Legal Zone</h2>  
+            <p class="text-lg md:text-xl mb-8">Ofrecemos soluciones legales profesionales para proteger tus derechos. Conoce nuestros servicios, equipo y consejos en nuestro blog.</p>  
+            <a href="#services" class="bg-yellow-500 text-black px-6 py-3 rounded-full font-semibold hover:bg-yellow-300 transition">Explora Servicios</a>  
+        </div>  
+    </section>  
+  
+    <section id="services" class="py-16 px-4 bg-white">  
+        <div class="container mx-auto">  
+            <h3 class="text-3xl font-bold text-center mb-12 text-blue-900">Nuestros Servicios</h3>  
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">  
+                <div class="bg-gray-100 p-6 rounded-lg text-center">  
+                    <h4 class="text-xl font-semibold mb-4">Derecho Civil</h4>  
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5657d676-4d4b-4178-a4bc-49f32d78fbe3.png" alt="Escena de un abogado presentando argumentos en un tribunal civil con documentos legales y jueces" class="w-full h-48 object-cover rounded mb-4" />  
+                    <p class="mb-4">Asistencia en contratos, disputas civiles y más.</p>  
+                    <button onclick="openModal('Derecho Civil')" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Contratar</button>  
+                </div>  
+                <div class="bg-gray-100 p-6 rounded-lg text-center">  
+                    <h4 class="text-xl font-semibold mb-4">Derecho Penal</h4>  
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2bb6c55c-c56d-483f-8d90-ddb5e85fb8b8.png" alt="Abogado defendiendo a un cliente en una sala de juicios con jurados y toga judicial" class="w-full h-48 object-cover rounded mb-4" />  
+                    <p class="mb-4">Defensa en casos penales y asesoría jurídica.</p>  
+                    <button onclick="openModal('Derecho Penal')" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Contratar</button>  
+                </div>  
+                <div class="bg-gray-100 p-6 rounded-lg text-center">  
+                    <h4 class="text-xl font-semibold mb-4">Derecho Laboral</h4>  
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c5bf573f-dfaa-43a5-8b0b-74ec5f841c68.png" alt="Reunión de abogados asesorando a empleados en temas laborales con contratos y laptops" class="w-full h-48 object-cover rounded mb-4" />  
+                    <p class="mb-4">Consultoría en derechos laborales y disputas.</p>  
+                    <button onclick="openModal('Derecho Laboral')" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Contratar</button>  
+                </div>  
+            </div>  
+        </div>  
+    </section>  
+  
+    <section id="team" class="py-16 px-4 bg-gray-100">  
+        <div class="container mx-auto">  
+            <h3 class="text-3xl font-bold text-center mb-12 text-blue-900">Conoce a Nuestro Equipo</h3>  
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">  
+                <div class="text-center">  
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/44cdf73e-105c-4e47-a4a9-cee19b0b155b.png" alt="Foto profesional de un hombre mayor vestido de traje, con maletín legal y expresión confiada en oficina" class="w-48 h-48 object-cover rounded-full mx-auto mb-4" />  
+                    <h4 class="text-xl font-semibold">Juan Pérez</h4>  
+                    <p>Director Principal, 20 años de experiencia en derecho civil.</p>  
+                </div>  
+                <div class="text-center">  
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/262be3c7-b48a-4a3d-b4de-7c42fd6dee15.png" alt="Foto profesional de una mujer joven en traje de negocios, con libros de leyes y laptop en escritorio" class="w-48 h-48 object-cover rounded-full mx-auto mb-4" />  
+                    <h4 class="text-xl font-semibold">María López</h4>  
+                    <p>Especialista en Derecho Penal, apasionada por la justicia.</p>  
+                </div>  
+                <div class="text-center">  
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/99353221-809e-4560-816f-2bbd660d86c1.png" alt="Foto profesional de un hombre joven en traje, con documentos y escala de justicia en fondo" class="w-48 h-48 object-cover rounded-full mx-auto mb-4" />  
+                    <h4 class="text-xl font-semibold">Carlos García</h4>  
+                    <p>Consultor en Derecho Laboral, experto en mediaciones.</p>  
+                </div>  
+            </div>  
+        </div>  
+    </section>  
+  
+    <section id="blogs" class="py-16 px-4 bg-white">  
+        <div class="container mx-auto">  
+            <h3 class="text-3xl font-bold text-center mb-12 text-blue-900">Nuestro Blog Educativo</h3>  
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">  
+                <div class="blog-card bg-gray-100 p-6 rounded-lg">  
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c29be5f7-3a70-45a9-b0c0-da2eff99d2da.png" alt="Ilustración de un juez impartiendo justicia en un tribunal con personas sentadas y balanza" class="w-full h-48 object-cover rounded mb-4" />  
+                    <h4 class="text-xl font-semibold mb-2">Introducción al Derecho Civil</h4>  
+                    <p class="mb-4">Descubre los fundamentos del derecho civil y cómo afecta tu vida diaria.</p>  
+                    <a href="#" class="text-blue-600 hover:text-blue-800">Leer más</a>  
+                </div>  
+                <div class="blog-card bg-gray-100 p-6 rounded-lg">  
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/dbe03b0b-d921-44f8-8ef7-69bda895723b.png" alt="Dibujo de un abogado defendiendo derechos en una corte con esposas y testigos" class="w-full h-48 object-cover rounded mb-4" />  
+                    <h4 class="text-xl font-semibold mb-2">Consejos para Casos Penales</h4>  
+                    <p class="mb-4">Aprende qué hacer si te enfrentas a un problema legal penal.</p>  
+                    <a href="#" class="text-blue-600 hover:text-blue-800">Leer más</a>  
+                </div>  
+                <div class="blog-card bg-gray-100 p-6 rounded-lg">  
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ac0bcca5-7631-4a0c-8d08-a55b54c50a23.png" alt="Imagen de empleados discutiendo contratos con abogados en entorno laboral" class="w-full h-48 object-cover rounded mb-4" />  
+                    <h4 class="text-xl font-semibold mb-2">Derechos Laborales Esenciales</h4>  
+                    <p class="mb-4">Protege tus derechos en el lugar de trabajo con estos consejos.</p>  
+                    <a href="#" class="text-blue-600 hover:text-blue-800">Leer más</a>  
+                </div>  
+            </div>  
+        </div>  
+    </section>  
+  
+    <footer id="contact" class="bg-blue-900 text-white py-12 px-4">  
+        <div class="container mx-auto">  
+            <h3 class="text-2xl font-bold text-center mb-8">Contacto</h3>  
+            <div class="text-center">  
+                <p class="mb-4">Legal Zone - Calle Ficticia 123, Ciudad, País</p>  
+                <p class="mb-4">Email: info@legalzone.com | Teléfono: (123) 456-7890</p>  
+                <p>© 2023 Legal Zone. Todos los derechos reservados.</p>  
+            </div>  
+        </div>  
+    </footer>  
+  
+    <div id="serviceModal" class="modal">  
+        <div class="modal-content">  
+            <span onclick="closeModal()" class="float-right text-2xl cursor-pointer">&times;</span>  
+            <h4 class="text-xl font-bold mb-4">Contratar Servicio</h4>  
+            <form onsubmit="submitForm(event)">  
+                <label class="block mb-2">Nombre:</label>  
+                <input type="text" id="name" class="w-full p-2 border rounded mb-4" required>  
+                <label class="block mb-2">Email:</label>  
+                <input type="email" id="email" class="w-full p-2 border rounded mb-4" required>  
+                <label class="block mb-2">Servicio:</label>  
+                <input type="text" id="service" class="w-full p-2 border rounded mb-4" disabled>  
+                <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Enviar Solicitud</button>  
+            </form>  
+        </div>  
+    </div>  
+  
+    <script>  
+        function toggleMenu() {  
+            const menu = document.getElementById('mobile-menu');  
+            menu.classList.toggle('open');  
+        }  
+  
+        function openModal(service) {  
+            document.getElementById('serviceModal').style.display = 'flex';  
+            document.getElementById('service').value = service;  
+        }  
+  
+        function closeModal() {  
+            document.getElementById('serviceModal').style.display = 'none';  
+        }  
+  
+        function submitForm(event) {  
+            event.preventDefault();  
+            alert('Gracias por tu interés. Te contactaremos pronto.');  
+            closeModal();  
+        }  
+  
+        window.onclick = function(event) {  
+            const modal = document.getElementById('serviceModal');  
+            if (event.target === modal) {  
+                closeModal();  
+            }  
+        }  
+    </script>  
+</body>  
+</html>  
+</content>  
+</create_file>  
+
+
+
